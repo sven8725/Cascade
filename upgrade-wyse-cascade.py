@@ -131,6 +131,31 @@ def _cascade_provider_names(port,providers):
         result=local(port,'providers/proxies/'+provider)
         names.update(n['name'] for n in result['proxies'])
     return names
+
+def _cascade_read_providers(port,timeout=15):
+    found={}
+    for name in ('INPUTS','INPUTS_YAML'):
+        url='http://127.0.0.1:%s/providers/proxies/%s'%(port,name)
+        try:
+            with build_opener(ProxyHandler({})).open(url,timeout=timeout) as r:
+                found[name]=json.load(r)['proxies']
+        except Exception as e:
+            if name!='INPUTS_YAML' or getattr(e,'code',None)!=404: raise
+    return found
+
+def _cascade_read_inputs(port,timeout=15):
+    return [n for nodes in _cascade_read_providers(port,timeout).values() for n in nodes]
+
+def _cascade_health_inputs(port,timeout=200):
+    from concurrent.futures import ThreadPoolExecutor
+    providers=list(_cascade_read_providers(port,min(timeout,15)))
+    def run(name):
+        url='http://127.0.0.1:%s/providers/proxies/%s/healthcheck'%(port,name)
+        with build_opener(ProxyHandler({})).open(url,timeout=timeout) as r: r.read()
+    if len(providers)==1:
+        run(providers[0]);return
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        list(ex.map(run,providers))
 '''.strip('\n')
 
 PROVIDER_BLOCK = '''    if items:
@@ -180,7 +205,51 @@ def find_func(tree,name):
     require(len(ns)==1,f'Не найден единственный {name}; изменения не внесены')
     return ns[0]
 
+def rewrite_batch_access(src,tree,engine):
+    # Only replace the provider calls observed in the supplied manager.
+    literal='providers/proxies/INPUTS'
+    read_url='http://127.0.0.1:19097/'+literal
+    check_url=read_url+'/healthcheck'
+    def outside(n): return not engine.lineno<=n.lineno<=engine.end_lineno
+    def value(n): return n.value if isinstance(n,ast.Constant) else None
+    edits=[]
+    def replace(first,last,text): edits.append((first.lineno,first.col_offset,last.end_lineno,last.end_col_offset,text))
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Subscript) and outside(n) and value(n.slice)=='proxies':
+            c=n.value
+            if isinstance(c,ast.Call) and isinstance(c.func,ast.Name) and c.func.id=='local' and len(c.args)==2 and value(c.args[1])==literal:
+                port=ast.get_source_segment(src,c.args[0]);replace(n,n,'_cascade_read_inputs('+port+',timeout=4)')
+        if isinstance(n,ast.FunctionDef) and outside(n) and n.name=='read' and len(n.body)==2:
+            a,w=n.body
+            if isinstance(a,ast.Assign) and value(a.value)==read_url and isinstance(w,ast.With):
+                require('json.load(r)' in (ast.get_source_segment(src,w) or ''),'Неизвестный обработчик read')
+                replace(a,w,'return _cascade_read_inputs(19097,timeout=15)')
+        if isinstance(n,ast.With) and outside(n) and len(n.items)==1:
+            call=n.items[0].context_expr
+            if isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute) and call.func.attr=='open' and len(call.args)==1 and value(call.args[0])==check_url:
+                timeout=next((ast.get_source_segment(src,k.value) for k in call.keywords if k.arg=='timeout'),None)
+                require(timeout is not None and 'r.read()' in (ast.get_source_segment(src,n) or ''),'Неизвестный healthcheck')
+                replace(n,n,'_cascade_health_inputs(19097,timeout='+timeout+')')
+        if isinstance(n,ast.Try) and outside(n):
+            for i,a in enumerate(n.body[:-1]):
+                w=n.body[i+1]
+                if isinstance(a,ast.Assign) and value(a.value)==check_url and isinstance(w,ast.With) and len(w.items)==1:
+                    call=w.items[0].context_expr
+                    if isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute) and call.func.attr=='open' and len(call.args)==1 and isinstance(call.args[0],ast.Name) and call.args[0].id=='url':
+                        timeout=next((ast.get_source_segment(src,k.value) for k in call.keywords if k.arg=='timeout'),None)
+                        require(timeout is not None and 'r.read()' in (ast.get_source_segment(src,w) or ''),'Неизвестный пакетный healthcheck')
+                        replace(a,w,'_cascade_health_inputs(19097,timeout='+timeout+')')
+    lines=src.splitlines(keepends=True)
+    offsets=[0]
+    for line in lines: offsets.append(offsets[-1]+len(line))
+    def pos(line,col): return offsets[line-1]+len(lines[line-1].encode('utf-8')[:col].decode('utf-8'))
+    for l,c,el,ec,t in sorted(edits,reverse=True): src=src[:pos(l,c)]+t+src[pos(el,ec):]
+    print('Адаптированы обращения пакетной проверки:',len(edits))
+    return src
+
 def transform(src):
+    tree=ast.parse(src)
+    src=rewrite_batch_access(src,tree,find_func(tree,'_engine_original'))
     tree=ast.parse(src)
     p=find_func(tree,'parse_nodes');e=find_func(tree,'_engine_original');f=find_func(tree,'fetch')
     oldp=ast.get_source_segment(src,p);olde=ast.get_source_segment(src,e);oldf=ast.get_source_segment(src,f)
