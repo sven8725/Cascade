@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22",
+  "sources": [
+    {
+      "id": "ProxyPool",
+      "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
+      "format": "mihomo_yaml",
+      "uri_url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray-2.txt",
+      "project": "https://github.com/snakem982/proxypool",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp",
+        "hysteria",
+        "hysteria2"
+      ],
+      "last_updated": null,
+      "discovered_at": "2026-12-22"
+    },
+    {
+      "id": "V2RayDog",
+      "url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml",
+      "format": "mihomo_yaml",
+      "uri_url": "https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/v2ray.txt",
+      "project": "https://github.com/v2raydog-node/free-nodes",
+      "protocols": [
+        "vless",
+        "reality"
+      ],
+      "last_updated": "2026-12-21",
+      "discovered_at": "2026-12-22"
+    },
+    {
+      "id": "Zhuhai-Free-Nodes",
+      "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
+      "format": "mihomo_yaml",
+      "uri_url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt",
+      "project": "https://github.com/zhuhaiuk/free-nodes",
+      "protocols": [
+        "vless",
+        "reality"
+      ],
+      "last_updated": "2026-12-22",
+      "discovered_at": "2026-12-22"
+    },
+    {
+      "id": "CR-Hopper",
+      "url": "https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.yaml",
+      "format": "mihomo_yaml",
+      "uri_url": "https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.txt",
+      "project": "https://github.com/Agumuzi/crhopper",
+      "protocols": [
+        "vless",
+        "reality"
+      ],
+      "last_updated": null,
+      "discovered_at": "2026-12-22"
+    }
+  ]
+}
