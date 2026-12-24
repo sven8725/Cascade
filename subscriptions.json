@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "sources": [
     {
       "id": "ProxyPool",
@@ -80,6 +80,30 @@
       ],
       "last_updated": null,
       "discovered_at": "2026-12-23"
+    },
+    {
+      "id": "Subzio-HY2",
+      "url": "https://raw.githubusercontent.com/Subzio/subzio/main/HYSTERIA2.txt",
+      "format": "uri",
+      "project": "https://github.com/Subzio/subzio",
+      "protocols": [
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-24",
+      "discovered_at": "2026-12-24"
+    },
+    {
+      "id": "AetrisVPN",
+      "url": "https://raw.githubusercontent.com/flaafix/AetrisVPN/main/AetrisVPN.txt",
+      "format": "uri",
+      "project": "https://github.com/flaafix/AetrisVPN",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp"
+      ],
+      "last_updated": "2026-12-24",
+      "discovered_at": "2026-12-24"
     }
   ]
 }
