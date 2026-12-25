@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "sources": [
     {
       "id": "ProxyPool",
@@ -104,6 +104,17 @@
       ],
       "last_updated": "2026-12-24",
       "discovered_at": "2026-12-24"
+    },
+    {
+      "id": "Happ-TMN-HY2",
+      "url": "https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/hysteria2.txt",
+      "format": "uri",
+      "project": "https://github.com/happ-tmn/happ-tmn-subscriptions",
+      "protocols": [
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-25",
+      "discovered_at": "2026-12-25"
     }
   ]
 }
