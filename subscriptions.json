@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "sources": [
     {
       "id": "ProxyPool",
@@ -115,6 +115,17 @@
       ],
       "last_updated": "2026-12-25",
       "discovered_at": "2026-12-25"
+    },
+    {
+      "id": "ImNiYeYe-HY2",
+      "url": "https://raw.githubusercontent.com/ImNiYeYe/proxy-node-list/main/hysteria2.txt",
+      "format": "uri",
+      "project": "https://github.com/ImNiYeYe/proxy-node-list",
+      "protocols": [
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-26",
+      "discovered_at": "2026-12-26"
     }
   ]
 }
