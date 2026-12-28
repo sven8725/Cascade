@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-28",
   "sources": [
     {
       "id": "ProxyPool",
@@ -126,6 +126,20 @@
       ],
       "last_updated": "2026-12-26",
       "discovered_at": "2026-12-26"
+    },
+    {
+      "id": "SplateVPN-General",
+      "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
+      "format": "uri",
+      "project": "https://github.com/splatedk-web/vless-splate-configs-country",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp",
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-28",
+      "discovered_at": "2026-12-28"
     }
   ]
 }
