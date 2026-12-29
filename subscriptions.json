@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "sources": [
     {
       "id": "ProxyPool",
@@ -140,6 +140,33 @@
       ],
       "last_updated": "2026-12-28",
       "discovered_at": "2026-12-28"
+    },
+    {
+      "id": "MorpheusAdam-Verified",
+      "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/verified.txt",
+      "format": "uri",
+      "project": "https://github.com/morpheusadam/v2ray-config",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp",
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-29",
+      "discovered_at": "2026-12-29"
+    },
+    {
+      "id": "3inker-RU",
+      "url": "https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt",
+      "format": "uri",
+      "project": "https://github.com/3inker/v2ray-subscription",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp"
+      ],
+      "last_updated": "2026-12-29",
+      "discovered_at": "2026-12-29"
     }
   ]
 }
