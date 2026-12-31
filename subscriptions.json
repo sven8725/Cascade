@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-31",
   "sources": [
     {
       "id": "ProxyPool",
@@ -167,6 +167,31 @@
       ],
       "last_updated": "2026-12-29",
       "discovered_at": "2026-12-29"
+    },
+    {
+      "id": "NoMoreWalls-Base64",
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+      "format": "base64",
+      "project": "https://github.com/peasoft/NoMoreWalls",
+      "protocols": [
+        "vless",
+        "hysteria2"
+      ],
+      "last_updated": "2026-12-31",
+      "discovered_at": "2026-12-31"
+    },
+    {
+      "id": "Barabama-Clashstair",
+      "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/clashstair.yaml",
+      "format": "mihomo_yaml",
+      "project": "https://github.com/Barabama/FreeNodes",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp"
+      ],
+      "last_updated": "2026-12-30",
+      "discovered_at": "2026-12-31"
     }
   ]
 }
