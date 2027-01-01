@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "sources": [
     {
       "id": "ProxyPool",
@@ -192,6 +192,19 @@
       ],
       "last_updated": "2026-12-30",
       "discovered_at": "2026-12-31"
+    },
+    {
+      "id": "Radikal-Top100",
+      "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
+      "format": "uri",
+      "project": "https://github.com/0xRadikal/Free-v2ray-Configs",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp"
+      ],
+      "last_updated": "2027-01-01",
+      "discovered_at": "2027-01-01"
     }
   ]
 }
