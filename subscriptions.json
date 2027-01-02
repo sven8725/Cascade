@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "sources": [
     {
       "id": "ProxyPool",
@@ -205,6 +205,19 @@
       ],
       "last_updated": "2027-01-01",
       "discovered_at": "2027-01-01"
+    },
+    {
+      "id": "Qode-Curated",
+      "url": "https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated.txt",
+      "format": "uri",
+      "project": "https://github.com/q31r/Qode-free-v2ray-proxy",
+      "protocols": [
+        "vless",
+        "reality",
+        "xhttp"
+      ],
+      "last_updated": "2027-01-02",
+      "discovered_at": "2027-01-02"
     }
   ]
 }
